@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video 4:5 dengan Tombol Love</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      color: white;
+      font-family: sans-serif;
+
+      /* 🌄 Ganti gambar background sesuai kebutuhan */
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 90%;
+      max-width: 400px;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      background-color: black;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: rgba(0, 188, 212, 0.9);
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: rgba(0, 151, 167, 0.9);
+    }
+
+    /* ❤️ Tombol Love */
+    .love-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .love-btn:hover {
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .love-btn.active {
+      color: red;
+      background-color: rgba(255, 0, 0, 0.15);
+      border-color: red;
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-wrapper">
+    <video id="myVideo" loop playsinline preload="auto" poster="poster.jpg">
+      <source src="Video.mp4" type="video/mp4">
+      Browser kamu tidak mendukung video HTML5.
+    </video>
+  </div>
+
+  <div class="controls">
+    <button id="playPauseBtn">Play</button>
+    <div id="loveBtn" class="love-btn">♡</div>
+  </div>
+
+  <script>
+    const video = document.getElementById('myVideo');
+    const playBtn = document.getElementById('playPauseBtn');
+    const loveBtn = document.getElementById('loveBtn');
+
+    // ▶️ Play / Pause toggle
+    playBtn.addEventListener('click', async () => {
+      try {
+        if (video.paused) {
+          video.muted = false;
+          await video.play();
+          playBtn.textContent = 'Pause';
+        } else {
+          video.pause();
+          playBtn.textContent = 'Play';
+        }
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    });
+
+    // ❤️ Love button toggle
+    loveBtn.addEventListener('click', () => {
+      loveBtn.classList.toggle('active');
+      if (loveBtn.classList.contains('active')) {
+        loveBtn.textContent = '❤️';
+      } else {
+        loveBtn.textContent = '♡';
+      }
+    });
+  </script>
+
+</body>
+</html>
